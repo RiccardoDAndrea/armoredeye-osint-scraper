@@ -1,222 +1,200 @@
 import configparser
 import json
-import os
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
 
-try:
-    import trafilatura
-    from newsapi import NewsApiClient
-except ModuleNotFoundError as e:
-    missing_package = e.name
-    package_hint = "newsapi-python" if missing_package == "newsapi" else missing_package
-    raise SystemExit(
-        f"Fehlendes Paket: {missing_package}. "
-        f"Installiere es mit: pip install {package_hint}"
-    ) from e
-
-### Ziel: Daten sammeln in umkämpften Gebieten der Ukraine
-### inkl. vollständigem Artikeltext (nicht nur NewsAPI-Snippet)
+import trafilatura
+from newsapi import NewsApiClient
 
 
-BASE_DIR = Path(__file__).resolve().parent
-PROJECT_ROOT = BASE_DIR.parent
-DEFAULT_OUTPUT_PATH = BASE_DIR / "getnews_json" / "battlefield_changes.json"
+SCRIPT_DIR = Path(__file__).resolve().parent
+CONFIG_FILE = SCRIPT_DIR / "credentials.conf"
+JSON_FILE = SCRIPT_DIR / "getnews_json" / "battlefield_changes.json"
+
+QUERY = "Ukraine AND (battlefield OR frontline OR territory OR gains OR map)"
+DOMAINS = (
+    "understandingwar.org,kyivindependent.com,ukrinform.net,"
+    "euromaidanpress.com,kyivpost.com,english.nv.ua,united24media.com"
+)
 
 
-def get_apikey(path=None):
-    env_apikey = os.getenv("NEWSAPI_KEY")
-    if env_apikey:
-        return env_apikey.strip()
+def get_api_key():
+    """Liest den NewsAPI-Schlüssel aus der Konfigurationsdatei.
 
-    candidates = [Path(path)] if path else [
-        BASE_DIR / "credentials.conf",
-        PROJECT_ROOT / "credentials.conf",
-    ]
+    Args:
+        Keine Parameter.
 
-    parser = configparser.ConfigParser()
-
-    config_path = None
-    for candidate in candidates:
-        if candidate.exists():
-            config_path = candidate
-            break
-
-    if config_path is None:
-        searched = ", ".join(str(candidate) for candidate in candidates)
-        raise FileNotFoundError(
-            "Konfigurationsdatei nicht gefunden. "
-            f"Gesucht wurde hier: {searched}. "
-            "Alternativ kannst du NEWSAPI_KEY als Umgebungsvariable setzen."
-        )
-
-    parser.read(config_path)
-    apikey = parser.get("newsapi", "apikey", fallback="").strip()
-    if not apikey:
-        raise ValueError(f"Kein API-Key in der Sektion [newsapi] gefunden: {config_path}")
-    return apikey
+    Returns:
+        str: Der API-Schlüssel aus dem Abschnitt ``[newsapi]`` und dem Feld
+        ``apikey`` in der Datei ``credentials.conf``.
+    """
+    config = configparser.ConfigParser()
+    config.read(CONFIG_FILE)
+    return config.get("newsapi", "apikey")
 
 
-def get_date_range(days_back=5):
+def get_news(api_key):
+    """Ruft aktuelle Artikel von der NewsAPI ab.
+
+    Zuerst wird mit dem festgelegten Domain-Filter gesucht. Falls dabei keine
+    Treffer gefunden werden, wird die Anfrage einmal ohne Domain-Filter
+    wiederholt.
+
+    Args:
+        api_key (str): Gültiger API-Schlüssel für newsapi.org.
+
+    Returns:
+        dict: Antwort der NewsAPI mit Status, Trefferzahl und einer Liste im
+        Feld ``articles``.
+    """
     today = datetime.today()
-    start = today - timedelta(days=days_back)
-    today = today.strftime('%Y-%m-%d')
-    start = start.strftime('%Y-%m-%d')
-    return start,today
+    start = today - timedelta(days=5)
 
-def build_query(query):
-    """Gibt die NewsAPI-Suchanfrage zurück."""
-    return query
+    client = NewsApiClient(api_key=api_key)
+    parameters = {
+        "q": QUERY,
+        "from_param": start.strftime("%Y-%m-%d"),
+        "to": today.strftime("%Y-%m-%d"),
+        "language": "en",
+        "sort_by": "relevancy",
+        "page_size": 100,
+    }
 
+    result = client.get_everything(domains=DOMAINS, **parameters)
 
-def fetch_articles(client, query, domains, date_from, date_to):
-    response = client.get_everything(
-        q=query,
-        domains=domains,
-        from_param=date_from,
-        to=date_to,
-        language='en',
-        sort_by='relevancy',
-        page_size=100
-    )
+    if result.get("totalResults", 0) == 0:
+        print("Keine Treffer mit Domain-Filter. Versuche ohne Filter...")
+        result = client.get_everything(**parameters)
 
-    if response.get('status') != 'ok':
-        raise RuntimeError(f"NewsAPI-Fehler: {response.get('code')} - {response.get('message')}")
-
-    return response
+    return result
 
 
-def fetch_full_text(url, timeout=10):
-    """Lädt die Artikelseite und extrahiert den vollständigen Haupttext."""
+def get_full_text(url):
+    """Lädt eine Webseite und extrahiert den eigentlichen Artikeltext.
+
+    Args:
+        url (str): Vollständige URL des Artikels.
+
+    Returns:
+        str | None: Extrahierter Artikeltext. Bei einem Download- oder
+        Extraktionsfehler wird ``None`` zurückgegeben.
+    """
     try:
-        downloaded = trafilatura.fetch_url(url)
-        if downloaded is None:
-            return None
-        text = trafilatura.extract(downloaded, include_comments=False, include_tables=False)
-        return text
-    except Exception as e:
-        print(f"  Fehler beim Laden von {url}: {e}")
-        return None
+        page = trafilatura.fetch_url(url)
+        if page:
+            return trafilatura.extract(
+                page,
+                include_comments=False,
+                include_tables=False,
+            )
+    except Exception as error:
+        print(f"Fehler beim Laden von {url}: {error}")
+
+    return None
 
 
-def enrich_articles_with_full_text(articles, delay=1.0):
-    """Ergänzt jeden Artikel um ein 'full_text'-Feld."""
-    for i, article in enumerate(articles):
-        url = article.get('url')
-        print(f"[{i+1}/{len(articles)}] Lade Volltext: {url}")
-        full_text = fetch_full_text(url)
-        article['full_text'] = full_text if full_text else article.get('content', '')
-        time.sleep(delay)  # höflich sein, Server nicht überlasten
-    return articles
+def load_saved_data():
+    """Lädt die bereits gespeicherten Nachrichten aus der JSON-Datei.
 
+    Wenn die Datei noch nicht existiert, wird eine leere NewsAPI-ähnliche
+    Datenstruktur erzeugt.
 
-def load_existing_articles(filename=DEFAULT_OUTPUT_PATH):
-    path = Path(filename)
-    if not path.exists():
+    Args:
+        Keine Parameter.
+
+    Returns:
+        dict: Gespeicherte Daten mit den Feldern ``status``, ``totalResults``
+        und ``articles``.
+    """
+    if not JSON_FILE.exists():
         return {"status": "ok", "totalResults": 0, "articles": []}
 
-    with open(path, encoding="utf-8") as file:
+    with open(JSON_FILE, encoding="utf-8") as file:
         return json.load(file)
 
 
-def merge_new_articles(existing_data, fetched_data):
-    existing_articles = existing_data.get("articles", [])
-    fetched_articles = fetched_data.get("articles", [])
-    existing_urls = {article.get("url") for article in existing_articles if article.get("url")}
-    new_articles = [
-        article for article in fetched_articles
-        if article.get("url") and article.get("url") not in existing_urls
-    ]
+def save_data(data):
+    """Speichert alle Nachrichten formatiert in der JSON-Datei.
 
-    merged_articles = existing_articles + new_articles
-    merged_data = {
-        **existing_data,
-        "status": fetched_data.get("status", existing_data.get("status", "ok")),
-        "totalResults": len(merged_articles),
-        "articles": merged_articles,
-    }
+    Der Zielordner wird automatisch erstellt, falls er noch nicht existiert.
 
-    return merged_data, new_articles
+    Args:
+        data (dict): Zu speichernde Nachrichtendaten inklusive Artikelliste.
 
-
-def save_articles(data, filename=DEFAULT_OUTPUT_PATH):
-    path = Path(filename)
-    path.parent.mkdir(parents=True, exist_ok=True)
-
-    with open(path, "w", encoding="utf-8") as file:
+    Returns:
+        None: Die Funktion schreibt die Daten nur in eine Datei.
+    """
+    JSON_FILE.parent.mkdir(parents=True, exist_ok=True)
+    with open(JSON_FILE, "w", encoding="utf-8") as file:
         json.dump(data, file, indent=4, ensure_ascii=False)
 
 
-def load_database(json_path=DEFAULT_OUTPUT_PATH):
+def update_database():
+    """Überträgt die gespeicherte JSON-Datei in die DuckDB-Datenbank.
+
+    Die Importfunktion aus ``database/database.py`` übernimmt dabei die
+    Duplikatprüfung und Zuordnung zu den Datenbanktabellen. Ein Fehler wird
+    ausgegeben, beendet aber nicht das gesamte Skript.
+
+    Args:
+        Keine Parameter.
+
+    Returns:
+        None: Das Ergebnis wird direkt in DuckDB gespeichert.
+    """
     try:
         from database.database import load_articles_from_json
-    except ModuleNotFoundError:
-        print("Datenbank-Modul nicht gefunden. JSON wurde trotzdem gespeichert.")
-        return
 
-    try:
-        imported, totals = load_articles_from_json(json_path)
-    except Exception as e:
-        print(f"DuckDB konnte nicht aktualisiert werden: {e}")
-        return
-
-    print(f"DuckDB aktualisiert: {imported} Artikel aus JSON gelesen.")
-    print(f"Artikel insgesamt in DuckDB: {totals['articles']}")
+        _, totals = load_articles_from_json(JSON_FILE)
+        print(f"Artikel in DuckDB: {totals['articles']}")
+    except Exception as error:
+        print(f"DuckDB konnte nicht aktualisiert werden: {error}")
 
 
 def main():
-    apikey = get_apikey()
-    five_days_before, today = get_date_range(days_back=5)
+    """Führt die komplette News-ETL-Pipeline aus.
 
-    client = NewsApiClient(api_key=apikey)
-    query = build_query(query="Ukraine AND (battlefield OR frontline OR territory OR gains OR map)")
-    target_domains = (
-        'understandingwar.org,kyivindependent.com,ukrinform.net,'
-        'euromaidanpress.com,kyivpost.com,english.nv.ua,united24media.com'
-    )
+    Die Funktion lädt Nachrichten, entfernt bereits bekannte URLs, lädt den
+    Volltext nur für neue Artikel, hängt diese an die JSON-Datei an und
+    aktualisiert anschließend DuckDB.
 
+    Args:
+        Keine Parameter.
+
+    Returns:
+        None: Ergebnisse werden in der JSON-Datei und in DuckDB gespeichert.
+    """
     try:
-        all_articles = fetch_articles(client, query, target_domains, five_days_before, today)
-    except RuntimeError as e:
-        print(f"Abfrage fehlgeschlagen: {e}")
-        return
-    except Exception as e:
-        print(f"Abfrage fehlgeschlagen: {e}")
+        fetched_data = get_news(get_api_key())
+    except Exception as error:
+        print(f"NewsAPI-Abfrage fehlgeschlagen: {error}")
         return
 
-    print(f"Status: {all_articles.get('status')}")
-    print(f"Gefundene Artikel: {all_articles.get('totalResults')}")
+    saved_data = load_saved_data()
+    saved_articles = saved_data["articles"]
+    saved_urls = {article["url"] for article in saved_articles if article.get("url")}
 
-    if all_articles.get('totalResults', 0) == 0:
-        print("Keine Treffer mit Domain-Filter. Versuche ohne 'domains'...")
-        try:
-            all_articles = client.get_everything(
-                q=query, from_param=five_days_before, to=today,
-                language='en', sort_by='relevancy', page_size=100
-            )
-        except Exception as e:
-            print(f"Abfrage ohne Domain-Filter fehlgeschlagen: {e}")
-            return
+    new_articles = [
+        article
+        for article in fetched_data.get("articles", [])
+        if article.get("url") and article["url"] not in saved_urls
+    ]
 
-    articles = all_articles.get('articles', [])
-    if not articles:
-        print("Keine Artikel zum Anreichern gefunden.")
-        return
+    for number, article in enumerate(new_articles, start=1):
+        print(f"[{number}/{len(new_articles)}] Neuer Artikel: {article['url']}")
+        article["full_text"] = get_full_text(article["url"]) or article.get("content", "")
+        time.sleep(1)
 
-    existing_data = load_existing_articles()
-    all_articles, new_articles = merge_new_articles(existing_data, all_articles)
+    saved_articles.extend(new_articles)
+    saved_data["status"] = fetched_data.get("status", "ok")
+    saved_data["totalResults"] = len(saved_articles)
 
-    if new_articles:
-        print(f"Neue Artikel gefunden: {len(new_articles)}")
-        print("Lade vollständige Texte für neue Artikel nach (kann etwas dauern)...")
-        enrich_articles_with_full_text(new_articles)
-    else:
-        print("Keine neuen Artikel gefunden. JSON und Datenbank bleiben ohne Duplikate.")
+    save_data(saved_data)
+    update_database()
 
-    save_articles(all_articles)
-    load_database()
-    print(f"Fertig. {len(all_articles['articles'])} Artikel gespeichert in '{DEFAULT_OUTPUT_PATH}'.")
+    print(f"Neue Artikel: {len(new_articles)}")
+    print(f"Artikel insgesamt: {len(saved_articles)}")
 
 
 if __name__ == "__main__":
