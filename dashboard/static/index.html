@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0f17" />
+    <title>ArmoredEye · Weltlage</title>
+    <link rel="stylesheet" href="vendor/leaflet.css" />
+    <link rel="stylesheet" href="styles.css?v=workspace-1" />
+    <link rel="stylesheet" href="theme.css?v=workspace-1" />
+    <link rel="stylesheet" href="workspace.css?v=workspace-1" />
+    <script defer src="vendor/leaflet.js"></script>
+    <script defer src="vendor/lucide.js"></script>
+    <script defer src="app.js?v=workspace-1"></script>
+  </head>
+  <body>
+    <aside class="rail" aria-label="Ansichten">
+      <a class="brand-mark" href="/" aria-label="ArmoredEye"
+        ><i data-lucide="scan-eye"></i
+      ></a>
+      <button
+        class="rail-button active"
+        id="world-view"
+        aria-label="Alle Nachrichten"
+        title="Alle Nachrichten"
+      >
+        <i data-lucide="globe-2"></i>
+      </button>
+      <button
+        class="rail-button"
+        id="saved-view"
+        aria-label="Merkliste"
+        title="Merkliste"
+      >
+        <i data-lucide="bookmark"></i><span id="saved-count">0</span>
+      </button>
+      <button class="rail-button rail-analysis" id="analysis-jump" aria-label="Nachrichtenanalyse" title="Nachrichtenanalyse"><i data-lucide="chart-column"></i></button>
+      <button class="rail-button rail-sources" id="sources-jump" aria-label="Medienherkunft" title="Medienherkunft"><i data-lucide="network"></i></button>
+      <span class="rail-bottom" title="Lokale Datenbank"
+        ><i data-lucide="database"></i
+      ></span>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div class="brand">ArmoredEye<span>INTELLIGENCE WORKSPACE</span></div>
+        <div class="workspace-id"><span>OSINT</span><span>Nachrichtenanalyse</span></div>
+        <time id="workspace-clock" class="workspace-clock" aria-label="Aktuelle UTC-Zeit"></time>
+        <div class="connection">
+          <span class="status-dot"></span
+          ><span id="connection-label">Verbinde Datenbank</span>
+        </div>
+        <button
+          class="icon-button"
+          id="refresh"
+          title="Daten neu laden"
+          aria-label="Daten neu laden"
+        >
+          <i data-lucide="refresh-cw"></i>
+        </button>
+      </header>
+      <section class="heading">
+        <div>
+          <div class="eyebrow"><span class="heading-dash"></span>OPEN SOURCE INTELLIGENCE / GLOBAL</div>
+          <h1 id="page-title">Globales Lagebild<span class="heading-suffix"> / Übersicht</span></h1>
+        </div>
+        <button id="export" class="button" disabled>
+          <i data-lucide="download"></i>CSV exportieren
+        </button>
+      </section>
+      <div class="dataset-strip"><span><i data-lucide="database"></i>Lokaler Nachrichtenbestand</span><span id="dataset-latest">Veröffentlichungsstand wird geladen</span><span class="read-only"><i data-lucide="lock-keyhole"></i>Nur lesend</span></div>
+      <section class="stats" aria-label="Kennzahlen">
+        <div>
+          <span><i data-lucide="files"></i>Artikel im Filter</span><strong id="stat-articles">—</strong
+          ><small id="stat-total">Daten werden geladen</small>
+        </div>
+        <div>
+          <span><i data-lucide="map-pinned"></i>Länder mit Ortsbezug</span><strong id="stat-countries">—</strong
+          ><small>Aus Titel und Beschreibung</small>
+        </div>
+        <div>
+          <span><i data-lucide="radio"></i>Nachrichtenquellen</span><strong id="stat-sources">—</strong
+          ><small>Im aktuellen Filter</small>
+        </div>
+        <div>
+          <span><i data-lucide="locate-off"></i>Ohne Ortszuordnung</span><strong id="stat-unmapped">—</strong
+          ><small>Weiterhin in der Artikelliste</small>
+        </div>
+      </section>
+      <form class="filters" id="filters">
+        <label class="search"
+          ><i data-lucide="search"></i
+          ><input
+            id="search"
+            type="search"
+            placeholder="Nachrichten durchsuchen …"
+            aria-label="Nachrichten durchsuchen"
+        /></label>
+        <label
+          ><span>Zeitraum</span
+          ><select id="period" aria-controls="date-range">
+            <option value="all">Gesamter Bestand</option>
+            <option value="1">Letzte 24 Stunden</option>
+            <option value="7">Letzte 7 Tage</option>
+            <option value="30">Letzte 30 Tage</option>
+            <option value="90">Letzte 90 Tage</option>
+            <option value="365">Letztes Jahr</option>
+            <option value="custom">Eigener Zeitraum</option>
+          </select></label
+        >
+        <label
+          ><span>Quelle</span
+          ><select id="source">
+            <option value="">Alle Quellen</option>
+          </select></label
+        >
+        <label
+          ><span>Ortsbezug</span
+          ><select id="country">
+            <option value="">Alle Länder</option>
+            <option value="unmapped">Ohne Zuordnung</option>
+          </select></label
+        >
+        <label
+          ><span>Mediensitz</span
+          ><select id="source-country">
+            <option value="">Alle Herkunftsländer</option>
+            <option value="unknown">Unbekannt</option>
+          </select></label
+        >
+        <button
+          type="button"
+          class="icon-button"
+          id="reset"
+          title="Filter zurücksetzen"
+          aria-label="Filter zurücksetzen"
+        >
+          <i data-lucide="filter-x"></i>
+        </button>
+        <fieldset id="date-range" class="date-range">
+          <legend class="sr-only">Eigener Zeitraum</legend>
+          <label><span>Von</span><input id="date-from" type="date" aria-describedby="date-error" /></label>
+          <label><span>Bis einschließlich</span><input id="date-to" type="date" aria-describedby="date-error" /></label>
+          <button type="button" class="icon-button" id="clear-dates" title="Datumsfilter aufheben" aria-label="Datumsfilter aufheben" disabled><i data-lucide="calendar-x"></i></button>
+          <span id="dataset-range" class="dataset-range"></span>
+          <p id="date-error" class="date-error" role="alert" hidden></p>
+        </fieldset>
+      </form>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <section class="workspace">
+        <section class="map-section" id="map-section" aria-labelledby="map-title">
+          <div class="section-heading">
+            <h2 id="map-title">Geografischer Überblick</h2>
+            <fieldset class="map-modes" aria-label="Kartenansicht">
+              <legend class="sr-only">Kartenansicht</legend>
+              <label
+                ><input
+                  type="radio"
+                  name="map-mode"
+                  value="events"
+                  checked
+                /><span><i data-lucide="map-pin"></i>Ortsbezüge</span></label
+              ><label
+                ><input type="radio" name="map-mode" value="sources" /><span
+                  ><i data-lucide="newspaper"></i>Mediensitze</span
+                ></label
+              >
+            </fieldset>
+          </div>
+          <div class="map-wrap" id="map-surface">
+            <div
+              id="map"
+              aria-label="Weltkarte mit Artikelhäufigkeit je Land"
+            ></div>
+            <div class="map-caption"><span class="map-caption-dot"></span><span>GLOBAL / WGS 84</span></div>
+            <button type="button" id="map-fullscreen" class="icon-button map-fullscreen" title="Karte im Vollbild" aria-label="Karte im Vollbild"><i data-lucide="maximize"></i></button>
+            <div class="map-coordinates" id="map-coordinates" aria-label="Kartenkoordinaten">Cursor: —</div>
+            <button
+              id="map-reset"
+              class="map-reset icon-button"
+              title="Weltansicht"
+              aria-label="Weltansicht"
+            >
+              <i data-lucide="expand"></i>
+            </button>
+            <div class="map-key">
+              <span class="map-key-dot"></span
+              ><span id="map-unit">Artikel je Land</span>
+              <span class="map-key-line"></span
+              ><span id="map-basis">ungefähre Zuordnung</span>
+            </div>
+            <div id="map-error" class="map-error" hidden>
+              Kartendarstellung nicht verfügbar.
+            </div>
+          </div>
+          <div class="map-footer">
+            <span
+              ><i data-lucide="map-pin"></i
+              ><span id="map-summary">Ortsbezüge werden geladen</span></span
+            ><button id="clear-country" class="text-button" hidden>
+              Länderauswahl aufheben <i data-lucide="x"></i>
+            </button>
+          </div>
+          <div class="region-heading">
+            <h2>Im Fokus</h2>
+            <span class="subtle" id="regions-subtitle"
+              >Häufigste Ortsbezüge</span
+            >
+          </div>
+          <div id="regions" class="regions"></div>
+        </section>
+        <section class="feed" aria-labelledby="feed-title">
+          <div class="section-heading">
+            <h2 id="feed-title"><span class="feed-indicator"></span>Nachrichtenstrom <span id="feed-count" class="feed-count">—</span></h2>
+            <label class="sort-label"
+              ><select id="sort" aria-label="Sortierung">
+                <option value="newest">Neueste zuerst</option>
+                <option value="oldest">Älteste zuerst</option>
+              </select></label
+            >
+          </div>
+          <div id="article-list" class="article-list" aria-live="polite">
+            <div class="empty">Nachrichten werden geladen …</div>
+          </div>
+          <button id="load-more" class="load-more" hidden>
+            Weitere Artikel laden
+          </button>
+        </section>
+      </section>
+      <section id="analysis" class="analysis-band" aria-labelledby="analysis-title">
+        <div class="analysis-heading"><div><div class="eyebrow">ZEITLICHE AUSWERTUNG</div><h2 id="analysis-title">Nachrichtenaktivität</h2></div><span class="subtle" id="activity-summary">Warte auf Daten</span></div>
+        <div class="analysis-grid">
+          <section class="activity-block" aria-label="Veröffentlichungen im Zeitverlauf"><div class="activity-topline"><span id="activity-window">Veröffentlichungszeitraum</span><button class="icon-button" id="timeline-reset" title="Datumsfilter aufheben" aria-label="Datumsfilter aufheben" disabled><i data-lucide="filter-x"></i></button></div><div id="activity-bars" class="activity-bars"></div><div id="activity-axis" class="activity-axis"></div><div class="activity-footnote"><span><span class="activity-key"></span>Veröffentlichte Artikel</span><span id="activity-undated"></span></div></section>
+          <section class="top-sources" aria-labelledby="top-sources-title"><div class="sources-heading"><h3 id="top-sources-title">Aktivste Quellen</h3><span class="subtle">Artikel / Anteil</span></div><div id="top-sources-list"></div></section>
+        </div>
+      </section>
+      <section class="origins-section" id="origins-section" aria-labelledby="origins-title">
+        <div class="region-heading"><div><div class="eyebrow">QUELLENKONTEXT</div><h2 id="origins-title">Medienherkunft</h2></div><span class="subtle" id="origin-coverage">Noch keine Zuordnung</span></div>
+        <div id="origin-distribution" class="origin-distribution"></div>
+        <p class="origin-note">Anbietersitz, nicht Ereignisort oder Qualitätsurteil. Bei Agenturtexten und Weiterveröffentlichungen kann der ursprüngliche Urheber abweichen.</p>
+      </section>
+      <footer class="footer">
+        <span>ArmoredEye / Open Source Intelligence</span
+        ><span id="updated">Lokaler Datenbestand</span>
+      </footer>
+    </main>
+    <dialog id="article-dialog">
+      <div class="dialog-top">
+        <span class="eyebrow">ARTIKELDETAILS</span
+        ><button
+          id="close-dialog"
+          class="icon-button"
+          title="Schließen"
+          aria-label="Schließen"
+        >
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div id="article-detail"></div>
+    </dialog>
+  </body>
+</html>

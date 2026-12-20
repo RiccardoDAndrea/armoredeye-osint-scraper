@@ -1,0 +1,394 @@
+[
+  {
+    "code": "UA",
+    "name": "Ukraine",
+    "lat": 49,
+    "lng": 31,
+    "aliases": [
+      "Ukraine",
+      "Ukrainian",
+      "ukrainisch",
+      "Kyiv",
+      "Kiev",
+      "Kiew",
+      "Kharkiv",
+      "Kherson",
+      "Donetsk",
+      "Zaporizhzhia",
+      "Odessa",
+      "Odesa"
+    ]
+  },
+  {
+    "code": "RU",
+    "name": "Russland",
+    "lat": 61,
+    "lng": 95,
+    "aliases": [
+      "Russia",
+      "Russian",
+      "Russland",
+      "russisch",
+      "Moscow",
+      "Moskau",
+      "Kremlin",
+      "Kreml"
+    ]
+  },
+  {
+    "code": "IL",
+    "name": "Israel",
+    "lat": 31.4,
+    "lng": 35,
+    "aliases": ["Israel", "Israeli", "Tel Aviv"]
+  },
+  {
+    "code": "PS",
+    "name": "Palästina",
+    "lat": 31.5,
+    "lng": 34.45,
+    "aliases": [
+      "Palestine",
+      "Palestinian",
+      "Palästina",
+      "Gaza",
+      "West Bank",
+      "Westjordanland",
+      "Rafah"
+    ]
+  },
+  {
+    "code": "IR",
+    "name": "Iran",
+    "lat": 32,
+    "lng": 54,
+    "aliases": ["Iran", "Iranian", "Tehran", "Teheran"]
+  },
+  {
+    "code": "LB",
+    "name": "Libanon",
+    "lat": 33.9,
+    "lng": 35.9,
+    "aliases": ["Lebanon", "Lebanese", "Libanon", "Beirut"]
+  },
+  {
+    "code": "SY",
+    "name": "Syrien",
+    "lat": 35,
+    "lng": 38,
+    "aliases": ["Syria", "Syrian", "Syrien", "Damascus", "Damaskus", "Aleppo"]
+  },
+  {
+    "code": "US",
+    "name": "USA",
+    "lat": 39,
+    "lng": -99,
+    "aliases": [
+      "United States",
+      "USA",
+      "U.S.",
+      "Washington",
+      "American",
+      "Vereinigte Staaten",
+      "Pentagon"
+    ]
+  },
+  {
+    "code": "CN",
+    "name": "China",
+    "lat": 35,
+    "lng": 104,
+    "aliases": ["China", "Chinese", "Beijing", "Peking"]
+  },
+  {
+    "code": "TW",
+    "name": "Taiwan",
+    "lat": 23.7,
+    "lng": 121,
+    "aliases": ["Taiwan", "Taiwanese", "Taipei"]
+  },
+  {
+    "code": "KP",
+    "name": "Nordkorea",
+    "lat": 40,
+    "lng": 127,
+    "aliases": [
+      "North Korea",
+      "North Korean",
+      "Nordkorea",
+      "Pyongyang",
+      "Pjöngjang"
+    ]
+  },
+  {
+    "code": "KR",
+    "name": "Südkorea",
+    "lat": 36,
+    "lng": 128,
+    "aliases": ["South Korea", "South Korean", "Südkorea", "Seoul"]
+  },
+  {
+    "code": "SD",
+    "name": "Sudan",
+    "lat": 15,
+    "lng": 30,
+    "aliases": ["Sudan", "Sudanese", "Khartoum", "Darfur"]
+  },
+  {
+    "code": "SS",
+    "name": "Südsudan",
+    "lat": 7,
+    "lng": 30,
+    "aliases": ["South Sudan", "Südsudan", "Juba"]
+  },
+  {
+    "code": "NG",
+    "name": "Nigeria",
+    "lat": 9,
+    "lng": 8,
+    "aliases": ["Nigeria", "Nigerian", "Abuja", "Lagos"]
+  },
+  {
+    "code": "CD",
+    "name": "DR Kongo",
+    "lat": -3,
+    "lng": 23,
+    "aliases": ["Congo", "Congolese", "Kongo", "Kinshasa", "Goma"]
+  },
+  {
+    "code": "SO",
+    "name": "Somalia",
+    "lat": 5,
+    "lng": 46,
+    "aliases": ["Somalia", "Somali", "Mogadishu"]
+  },
+  {
+    "code": "ET",
+    "name": "Äthiopien",
+    "lat": 9,
+    "lng": 39,
+    "aliases": ["Ethiopia", "Ethiopian", "Äthiopien", "Tigray"]
+  },
+  {
+    "code": "YE",
+    "name": "Jemen",
+    "lat": 15,
+    "lng": 48,
+    "aliases": ["Yemen", "Yemeni", "Jemen", "Sanaa", "Houthi", "Houthis"]
+  },
+  {
+    "code": "IQ",
+    "name": "Irak",
+    "lat": 33,
+    "lng": 44,
+    "aliases": ["Iraq", "Iraqi", "Irak", "Baghdad", "Bagdad"]
+  },
+  {
+    "code": "AF",
+    "name": "Afghanistan",
+    "lat": 34,
+    "lng": 66,
+    "aliases": ["Afghanistan", "Afghan", "Kabul"]
+  },
+  {
+    "code": "PK",
+    "name": "Pakistan",
+    "lat": 30,
+    "lng": 70,
+    "aliases": ["Pakistan", "Pakistani", "Islamabad"]
+  },
+  {
+    "code": "IN",
+    "name": "Indien",
+    "lat": 22,
+    "lng": 79,
+    "aliases": ["India", "Indian", "Indien", "New Delhi"]
+  },
+  {
+    "code": "MM",
+    "name": "Myanmar",
+    "lat": 21,
+    "lng": 96,
+    "aliases": ["Myanmar", "Burma", "Burmese"]
+  },
+  {
+    "code": "TH",
+    "name": "Thailand",
+    "lat": 15,
+    "lng": 101,
+    "aliases": ["Thailand", "Thai", "Bangkok"]
+  },
+  {
+    "code": "KH",
+    "name": "Kambodscha",
+    "lat": 12,
+    "lng": 105,
+    "aliases": ["Cambodia", "Cambodian", "Kambodscha"]
+  },
+  {
+    "code": "PH",
+    "name": "Philippinen",
+    "lat": 12,
+    "lng": 123,
+    "aliases": [
+      "Philippines",
+      "Philippine",
+      "Filipino",
+      "Philippinen",
+      "Manila"
+    ]
+  },
+  {
+    "code": "JP",
+    "name": "Japan",
+    "lat": 37,
+    "lng": 138,
+    "aliases": ["Japan", "Japanese", "Tokyo", "Tokio"]
+  },
+  {
+    "code": "DE",
+    "name": "Deutschland",
+    "lat": 51,
+    "lng": 10,
+    "aliases": ["Germany", "German", "Deutschland", "Berlin"]
+  },
+  {
+    "code": "FR",
+    "name": "Frankreich",
+    "lat": 47,
+    "lng": 2,
+    "aliases": ["France", "French", "Frankreich", "Paris"]
+  },
+  {
+    "code": "GB",
+    "name": "Großbritannien",
+    "lat": 54,
+    "lng": -2,
+    "aliases": [
+      "United Kingdom",
+      "Britain",
+      "British",
+      "Großbritannien",
+      "London"
+    ]
+  },
+  {
+    "code": "PL",
+    "name": "Polen",
+    "lat": 52,
+    "lng": 19,
+    "aliases": ["Poland", "Polish", "Polen", "Warsaw", "Warschau"]
+  },
+  {
+    "code": "TR",
+    "name": "Türkei",
+    "lat": 39,
+    "lng": 35,
+    "aliases": ["Turkey", "Türkiye", "Turkish", "Türkei", "Ankara", "Istanbul"]
+  },
+  {
+    "code": "SA",
+    "name": "Saudi-Arabien",
+    "lat": 24,
+    "lng": 45,
+    "aliases": ["Saudi Arabia", "Saudi", "Saudi-Arabien", "Riyadh"]
+  },
+  {
+    "code": "AE",
+    "name": "VAE",
+    "lat": 24,
+    "lng": 54,
+    "aliases": ["United Arab Emirates", "UAE", "Dubai", "Abu Dhabi"]
+  },
+  {
+    "code": "EG",
+    "name": "Ägypten",
+    "lat": 27,
+    "lng": 30,
+    "aliases": ["Egypt", "Egyptian", "Ägypten", "Cairo", "Kairo"]
+  },
+  {
+    "code": "LY",
+    "name": "Libyen",
+    "lat": 27,
+    "lng": 17,
+    "aliases": ["Libya", "Libyan", "Libyen", "Tripoli"]
+  },
+  {
+    "code": "ML",
+    "name": "Mali",
+    "lat": 17,
+    "lng": -4,
+    "aliases": ["Mali", "Malian", "Bamako"]
+  },
+  {
+    "code": "BF",
+    "name": "Burkina Faso",
+    "lat": 12,
+    "lng": -2,
+    "aliases": ["Burkina Faso", "Ouagadougou"]
+  },
+  {
+    "code": "NE",
+    "name": "Niger",
+    "lat": 17,
+    "lng": 9,
+    "aliases": ["Niger", "Niamey"]
+  },
+  {
+    "code": "CA",
+    "name": "Kanada",
+    "lat": 58,
+    "lng": -106,
+    "aliases": ["Canada", "Canadian", "Kanada", "Ottawa"]
+  },
+  {
+    "code": "MX",
+    "name": "Mexiko",
+    "lat": 24,
+    "lng": -102,
+    "aliases": ["Mexico", "Mexican", "Mexiko"]
+  },
+  {
+    "code": "VE",
+    "name": "Venezuela",
+    "lat": 8,
+    "lng": -66,
+    "aliases": ["Venezuela", "Venezuelan", "Caracas"]
+  },
+  {
+    "code": "BR",
+    "name": "Brasilien",
+    "lat": -12,
+    "lng": -53,
+    "aliases": ["Brazil", "Brazilian", "Brasilien"]
+  },
+  {
+    "code": "CO",
+    "name": "Kolumbien",
+    "lat": 4,
+    "lng": -73,
+    "aliases": ["Colombia", "Colombian", "Kolumbien", "Bogota"]
+  },
+  {
+    "code": "HT",
+    "name": "Haiti",
+    "lat": 19,
+    "lng": -72,
+    "aliases": ["Haiti", "Haitian", "Port-au-Prince"]
+  },
+  {
+    "code": "AU",
+    "name": "Australien",
+    "lat": -25,
+    "lng": 134,
+    "aliases": ["Australia", "Australian", "Australien", "Canberra"]
+  },
+  {
+    "code": "ZA",
+    "name": "Südafrika",
+    "lat": -29,
+    "lng": 25,
+    "aliases": ["South Africa", "South African", "Südafrika", "Pretoria"]
+  }
+]

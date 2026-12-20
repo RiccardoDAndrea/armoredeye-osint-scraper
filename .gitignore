@@ -1,3 +1,5 @@
 Scripts/credentials.conf
 .venv
 Scripts/database/armoredeye_newspaper.duckdb
+Scripts/analyse/exports
+Scripts/getnews_json

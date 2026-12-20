@@ -1,0 +1,137 @@
+{
+  "checked_on": "2026-12-02",
+  "countries": [
+    { "code": "RU", "name": "Russland", "lat": 61, "lng": 95 },
+    { "code": "IL", "name": "Israel", "lat": 31.4, "lng": 35 },
+    { "code": "US", "name": "USA", "lat": 39, "lng": -99 },
+    { "code": "QA", "name": "Katar", "lat": 25.3, "lng": 51.2 },
+    { "code": "IE", "name": "Irland", "lat": 53.4, "lng": -8 },
+    { "code": "DE", "name": "Deutschland", "lat": 51, "lng": 10 },
+    { "code": "AU", "name": "Australien", "lat": -25, "lng": 134 },
+    { "code": "CA", "name": "Kanada", "lat": 58, "lng": -106 },
+    { "code": "SG", "name": "Singapur", "lat": 1.35, "lng": 103.8 },
+    { "code": "GB", "name": "Großbritannien", "lat": 54, "lng": -2 }
+  ],
+  "publishers": [
+    {
+      "domains": ["rt.com"],
+      "name": "RT",
+      "country_code": "RU",
+      "reference_url": "https://2021-2025.state.gov/report-rt-and-sputniks-role-in-russias-disinformation-and-propaganda-ecosystem/",
+      "reference_label": "US-Außenministerium · Bericht zu RT und Sputnik",
+      "note": "Herkunft Russland laut Behördenbericht; keine Bewertung dieses einzelnen Artikels."
+    },
+    {
+      "domains": ["sputnikglobe.com"],
+      "name": "Sputnik",
+      "country_code": "RU",
+      "reference_url": "https://2021-2025.state.gov/alerting-the-world-to-rts-global-covert-activities/",
+      "reference_label": "US-Außenministerium · Rossiya Segodnya / Sputnik",
+      "note": "Russischer Anbieter Rossiya Segodnya; Einordnung aus einem Behördenbericht."
+    },
+    {
+      "domains": ["timesofisrael.com"],
+      "name": "The Times of Israel",
+      "country_code": "IL",
+      "reference_url": "https://www.timesofisrael.com/about/",
+      "reference_label": "The Times of Israel · About",
+      "note": "Redaktion in Jerusalem; in Israel registrierter Herausgeber laut Selbstauskunft."
+    },
+    {
+      "domains": ["jpost.com"],
+      "name": "The Jerusalem Post",
+      "country_code": "IL",
+      "reference_url": "https://www.jpost.com/landedpages/privacypolicy.aspx",
+      "reference_label": "The Jerusalem Post · Privacy Policy",
+      "note": "Herausgeber in Israel registriert laut Selbstauskunft."
+    },
+    {
+      "domains": ["globalsecurity.org"],
+      "name": "GlobalSecurity.org",
+      "country_code": "US",
+      "reference_url": "https://www.globalsecurity.org/org/contact.htm",
+      "reference_label": "GlobalSecurity.org · Contact",
+      "note": "Anbietersitz Alexandria, Virginia. Weiterveröffentlichte Texte können andere Urheber haben."
+    },
+    {
+      "domains": ["businessinsider.com"],
+      "name": "Business Insider",
+      "country_code": "US",
+      "reference_url": "https://www.axelspringer.com/data/uploads/2024/09/Diversity_Inclusion_Report_2022-23_EN.pdf",
+      "reference_label": "Axel Springer · Unternehmensbericht 2022/23",
+      "note": "Hauptsitz New York laut Bericht des Mutterunternehmens. Internationale Redaktionen möglich."
+    },
+    {
+      "domains": ["aljazeera.com"],
+      "name": "Al Jazeera",
+      "country_code": "QA",
+      "reference_url": "https://www.aljazeera.com/about-us",
+      "reference_label": "Al Jazeera · About Us",
+      "note": "Netzwerk mit Ursprung und Hauptsitz in Doha; internationale Redaktionen."
+    },
+    {
+      "domains": ["rte.ie"],
+      "name": "RTÉ",
+      "country_code": "IE",
+      "reference_url": "https://about.rte.ie/contact/contact-details/",
+      "reference_label": "RTÉ · Contact Details",
+      "note": "Hauptsitz Dublin laut Selbstauskunft."
+    },
+    {
+      "domains": ["dw.com"],
+      "name": "Deutsche Welle",
+      "country_code": "DE",
+      "reference_url": "https://innovation.dw.com/legal",
+      "reference_label": "Deutsche Welle · Legal Notice",
+      "note": "Anbietersitz Bonn laut Impressum."
+    },
+    {
+      "domains": ["abc.net.au"],
+      "name": "Australian Broadcasting Corporation",
+      "country_code": "AU",
+      "reference_url": "https://live-production.wcms.abc-cdn.net.au/f426c0ec5264a45e953918ae4cf918bf",
+      "reference_label": "ABC · Annual Report 2026",
+      "note": "Australische Körperschaft, Hauptsitz Ultimo/Sydney laut Geschäftsbericht."
+    },
+    {
+      "domains": ["cbc.ca"],
+      "name": "CBC/Radio-Canada",
+      "country_code": "CA",
+      "reference_url": "https://www.canada.ca/en/canadian-heritage/corporate/transparency/open-government/overview-portfolio-organizations.html",
+      "reference_label": "Canadian Heritage · Portfolio Organizations 2025",
+      "note": "Hauptsitz Ottawa laut zuständiger kanadischer Behörde."
+    },
+    {
+      "domains": ["channelnewsasia.com"],
+      "name": "CNA / Mediacorp",
+      "country_code": "SG",
+      "reference_url": "https://www.channelnewsasia.com/about-us",
+      "reference_label": "CNA · About Us",
+      "note": "In Singapur ansässiges internationales Nachrichtennetzwerk laut Selbstauskunft."
+    },
+    {
+      "domains": ["foreignpolicy.com"],
+      "name": "Foreign Policy",
+      "country_code": "US",
+      "reference_url": "https://foreignpolicy.com/contact-us/",
+      "reference_label": "Foreign Policy · Contact Us",
+      "note": "Redaktions- und Geschäftssitz Washington, D.C. laut Selbstauskunft."
+    },
+    {
+      "domains": ["dailymail.com"],
+      "name": "DailyMail.com",
+      "country_code": "US",
+      "reference_url": "https://www.dmgmedia.co.uk/contact/",
+      "reference_label": "dmg media · Contact Us",
+      "note": "DailyMail.com-Büro in New York; britische Muttergruppe. Standort der einzelnen Redaktion kann abweichen."
+    },
+    {
+      "domains": ["dailymail.co.uk"],
+      "name": "Daily Mail / MailOnline",
+      "country_code": "GB",
+      "reference_url": "https://www.dmgmedia.co.uk/contact/",
+      "reference_label": "dmg media · Contact Us",
+      "note": "Britischer Anbieter mit Sitz in London und internationalen Ausgaben."
+    }
+  ]
+}
